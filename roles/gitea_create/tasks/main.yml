@@ -36,7 +36,10 @@
       name: "{{ gitea_create_repo_name }}"
       description: "{{ gitea_create_repo_description }}"
       private: false
-      auto_init: false
+      # Initialize with a README so AAP project sync has a real main branch
+      # (empty repos fail SCM update; recreate fallback was also dropping the credential)
+      auto_init: true
+      default_branch: main
     url_username: "{{ gitea_create_username }}"
     url_password: "{{ gitea_create_password }}"
     force_basic_auth: true
