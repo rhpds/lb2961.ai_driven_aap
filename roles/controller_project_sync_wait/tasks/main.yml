@@ -129,6 +129,9 @@
       scm_clean: "{{ item.scm_clean | default(omit) }}"
       scm_delete_on_update: "{{ item.scm_delete_on_update | default(omit) }}"
       scm_update_on_launch: "{{ item.scm_update_on_launch | default(omit) }}"
+      # Preserve SCM credential ID from the deleted project (was omitted before,
+      # which left Lightspeed-Playbooks* without the Gitea Source Control cred)
+      credential: "{{ item.credential | default(omit, true) }}"
       organization: "{{ item.organization.name | default(item.organization) }}"
     status_code: [200, 201]
     return_content: true
